@@ -1,0 +1,282 @@
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+  color: #172033;
+  background: #f4f6fb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.login-page,
+.submitted-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #eef3ff, #f9fbff);
+}
+
+.login-card,
+.submitted-card {
+  width: min(420px, calc(100vw - 32px));
+  background: white;
+  border: 1px solid #dde3ef;
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow: 0 16px 40px rgba(31, 42, 68, 0.08);
+}
+
+.login-card h1,
+.submitted-card h1 {
+  margin-top: 0;
+}
+
+.login-card label,
+.login-card input,
+.login-card button {
+  display: block;
+  width: 100%;
+}
+
+.login-card input,
+.login-card button {
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.login-card input {
+  margin: 8px 0 16px;
+  border: 1px solid #ccd4e3;
+}
+
+.login-card button,
+.editor-panel footer button,
+form button {
+  border: 0;
+  color: white;
+  background: #3157d5;
+  border-radius: 8px;
+  padding: 10px 14px;
+}
+
+.login-card .secondary-button {
+  margin-top: 8px;
+  color: #3157d5;
+  background: white;
+  border: 1px solid #ccd7ff;
+}
+
+.app-shell {
+  min-height: 100vh;
+}
+
+.app-shell header {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  background: white;
+  border-bottom: 1px solid #dde3ef;
+}
+
+.app-shell header h1 {
+  margin: 0 0 2px;
+  font-size: 20px;
+}
+
+.app-shell header span {
+  color: #68718a;
+  font-size: 13px;
+}
+
+.timer {
+  display: grid;
+  text-align: right;
+}
+
+.timer strong {
+  font-size: 22px;
+}
+
+.workspace {
+  height: calc(100vh - 72px);
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(320px, 1fr);
+}
+
+.editor-panel,
+.ai-panel {
+  min-height: 0;
+  background: white;
+}
+
+.editor-panel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  border-right: 1px solid #dde3ef;
+  padding: 24px;
+}
+
+.prompt {
+  margin: 0 0 12px;
+  font-weight: 700;
+}
+
+.editor-panel textarea {
+  width: 100%;
+  resize: none;
+  border: 1px solid #ccd4e3;
+  border-radius: 10px;
+  padding: 18px;
+  line-height: 1.7;
+  outline: none;
+}
+
+.editor-panel textarea:focus {
+  border-color: #3157d5;
+  box-shadow: 0 0 0 3px rgba(49, 87, 213, 0.12);
+}
+
+.editor-panel footer {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding-top: 14px;
+  color: #68718a;
+  font-size: 13px;
+}
+
+.editor-panel footer .valid {
+  color: #157347;
+  font-weight: 700;
+}
+
+.ai-panel {
+  display: grid;
+  grid-template-rows: auto minmax(120px, 1fr) auto auto;
+  gap: 12px;
+  padding: 20px;
+  overflow: auto;
+}
+
+.ai-panel h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.chat-save-error {
+  margin: 0;
+  color: #b91c1c;
+  font-size: 13px;
+}
+
+.messages {
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: auto;
+}
+
+.message {
+  max-width: 88%;
+  border-radius: 10px;
+  padding: 10px 12px;
+  line-height: 1.45;
+  font-size: 14px;
+}
+
+.message > div {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.copy-reply {
+  margin-top: 8px;
+  padding: 3px 8px;
+  border: 1px solid #b9c7e6;
+  border-radius: 5px;
+  background: transparent;
+  color: #243b73;
+  cursor: pointer;
+}
+
+.message.assistant {
+  align-self: flex-start;
+  background: #edf2ff;
+}
+
+.message.student {
+  align-self: flex-end;
+  background: #172033;
+  color: white;
+}
+
+.ai-panel form {
+  display: grid;
+  gap: 8px;
+}
+
+.mode-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.mode-switch button {
+  color: #3157d5;
+  background: #eef2ff;
+  border: 1px solid #ccd7ff;
+}
+
+.mode-switch button.active {
+  color: white;
+  background: #3157d5;
+}
+
+.selection {
+  margin: 0;
+  color: #68718a;
+  font-size: 12px;
+}
+
+.ai-panel form textarea {
+  min-height: 82px;
+  resize: vertical;
+  border: 1px solid #ccd4e3;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+@media (max-width: 800px) {
+  .workspace {
+    height: auto;
+    grid-template-columns: 1fr;
+  }
+
+  .editor-panel {
+    min-height: 520px;
+    border-right: 0;
+    border-bottom: 1px solid #dde3ef;
+  }
+
+  .ai-panel {
+    min-height: 520px;
+  }
+}
